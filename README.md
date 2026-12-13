@@ -1,24 +1,168 @@
-# FreshMate LK — Web application
+# 🌱 FreshMate LK
 
-A Vite + React application packaged from the supplied FreshMate LK TSX source. It includes the existing Sri Lankan B2B produce marketplace and operations portals, demo sandbox, Supabase auth/data client, and SQL schema modal.
+### AI-Powered Sri Lankan B2B Agricultural Marketplace
 
-## Run locally
+Connecting Farmers, Wholesale Suppliers & Vegetable Shop Owners through Technology.
 
-1. Install Node.js 20 or newer.
-2. In this folder run `npm install`.
-3. Run `npm run dev` and open the local URL printed by Vite.
-4. For a production bundle run `npm run build`; deploy the generated `dist/` folder to a static host.
+---
 
-## Demo mode
+## 📌 About The Project
 
-On the sign-in screen choose the sandbox/demo entry. The app includes clearly marked sample records for demonstration. Sandbox actions are not production records and should not be treated as live orders or inventory.
+FreshMate LK is an AI-powered agricultural marketplace designed to connect Farmers, Wholesale Suppliers, and Vegetable Shop Owners across Sri Lanka.
 
-## Supabase setup
+The platform aims to modernize agricultural business operations through Artificial Intelligence, Market Intelligence, Data Analytics, and intelligent farming recommendations.
 
-The supplied source already contains a Supabase project URL and publishable/anon key as defaults. You can override them by creating `.env` from `.env.example`. In the app, open the database setup modal and copy the included SQL schema into the Supabase SQL editor, then execute it before using live accounts.
+## 🚀 Core Features
 
-**Important security review before production:** the supplied SQL migration enables RLS but its policies grant broad access to every authenticated user on many tables. That is not tenant isolation. Replace those policies with role- and row-scoped policies (for example, `auth.uid() = profiles.id`, and ownership checks through `shop_id`, `supplier_id`, or the related profile) before storing real customer, supplier, order, or delivery data. Do not put a Supabase service-role key in this frontend. Also configure email confirmation, password recovery URLs, storage bucket policies, backups, and production monitoring in Supabase.
+- 👨‍🌾 Farmer Management
+- 🛒 B2B Agricultural Marketplace
+- 🤖 AI Smart Farming Assistant
+- 🌱 AI Crop Recommendation System
+- 📊 Business Intelligence & Analytics
+- 💬 Farmer Market Comments & Feedback
+- 🥬 Wholesale Supplier Management
+- 📈 Agricultural Market Analysis
 
-## Environment variables
+---
 
-See `.env.example`. Only a Supabase publishable/anon key belongs in browser code; never expose service-role or other secret keys.
+## 🤖 AI SMART FARMING ASSISTANT
+
+The AI Smart Farming Assistant is a key intelligent farming component of FreshMate LK.
+
+Its goal is to help farmers make better cultivation decisions using farmer-specific information, agricultural conditions, and market insights.
+
+### 1. Farmer Information Analysis
+
+The system is designed to analyze relevant farmer information, including:
+
+- Farmer's district and cultivation location.
+- Available land area.
+- Land and soil conditions.
+- Available cultivation resources.
+- Farming preferences and requirements.
+
+### 2. Market Intelligence & Comment Analysis
+
+FreshMate LK introduces a separate Market Comment section where farmers can share agricultural market information and observations.
+
+The planned analysis includes:
+
+- Farmer-submitted market comments.
+- Market demand observations.
+- Vegetable availability and shortages.
+- Market price information shared by farmers.
+- Market feedback and agricultural trends.
+
+The purpose is to use market-related information as an additional input for farming recommendations.
+
+### 3. AI Crop Suitability Analysis
+
+The assistant aims to evaluate suitable crops based on:
+
+- Geographic location and district.
+- Available land conditions.
+- Cultivation requirements.
+- Relevant environmental information.
+- Market demand insights.
+
+### 4. Smart Land Allocation Analysis
+
+The system is designed to recommend how available land could be allocated among selected crops.
+
+Expected analysis outputs:
+
+- Recommended crop combinations.
+- Suggested land allocation.
+- Cultivation area per crop.
+- Crop prioritization.
+
+### 5. Farming Budget & Financial Analysis
+
+The assistant aims to provide estimated financial information such as:
+
+- Required cultivation budget.
+- Estimated seed and fertilizer expenses.
+- Other relevant cultivation costs.
+- Potential revenue estimates.
+- Estimated profitability.
+
+All financial values should be treated as estimates based on available data and assumptions.
+
+### 6. Harvest & Production Analysis
+
+The system aims to provide:
+
+- Estimated cultivation duration.
+- Expected harvesting period.
+- Estimated production quantity.
+- Crop-specific cultivation timelines.
+
+### 7. Personalized AI Farming Recommendations
+
+After evaluating the available farmer information and relevant market insights, the assistant aims to generate a personalized farming plan.
+
+The recommendation may include:
+
+- Suitable crops to cultivate.
+- Recommended cultivation periods.
+- Suggested land allocation.
+- Estimated cultivation budget.
+- Expected harvest information.
+- Market-related considerations.
+
+---
+
+## 📊 BUSINESS INTELLIGENCE & ANALYTICS
+
+FreshMate LK focuses on improving agricultural business decisions through data-driven insights.
+
+Key analytical objectives include:
+
+- Agricultural market insights.
+- Farmer and supplier connectivity.
+- Market demand understanding.
+- Business performance analysis.
+- Data-driven decision support.
+
+---
+
+## 🎯 Project Objectives
+
+- Connect farmers directly with agricultural businesses.
+- Improve agricultural market communication.
+- Support intelligent crop selection.
+- Encourage data-driven farming decisions.
+- Reduce information gaps in the agricultural supply chain.
+- Support better agricultural business planning.
+
+---
+
+## 🛠️ Technology Stack
+
+- TypeScript
+- JavaScript
+- Vite
+- Tailwind CSS
+- Supabase
+
+---
+
+## 🌟 Project Vision
+
+To transform Sri Lankan agriculture into a smarter, more connected, and data-driven ecosystem through Artificial Intelligence and modern digital technology.
+
+---
+
+## 👨‍💻 Developer
+
+**Chethmika Samarasinghe**
+
+Business Data Analyst | Information Systems Engineering Student
+
+📍 Colombo, Sri Lanka
+
+🔗 [LinkedIn](https://linkedin.com/in/chethmika-samarasinghe-30a364386)
+
+---
+
+⭐ Thank you for exploring FreshMate LK!
