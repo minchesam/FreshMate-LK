@@ -161,6 +161,8 @@ Business Data Analyst | Information Systems Engineering Student
 
 📍 Colombo, Sri Lanka
 
+Visit - https://freshmate-lk-dpynyr34xgb7.edgeone.dev/
+
 🔗 [LinkedIn](https://linkedin.com/in/chethmika-samarasinghe-30a364386)
 
 ---
