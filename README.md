@@ -1,24 +1,58 @@
-# FreshMate LK — Web application
+# 🌱 FreshMate LK
 
-A Vite + React application packaged from the supplied FreshMate LK TSX source. It includes the existing Sri Lankan B2B produce marketplace and operations portals, demo sandbox, Supabase auth/data client, and SQL schema modal.
+### AI-Powered Sri Lankan B2B Agricultural Marketplace
 
-## Run locally
+\<p align="center">   Connecting Farmers, Wholesale Suppliers & Vegetable Shop Owners through Technology. \</p>
 
-1. Install Node.js 20 or newer.
-2. In this folder run `npm install`.
-3. Run `npm run dev` and open the local URL printed by Vite.
-4. For a production bundle run `npm run build`; deploy the generated `dist/` folder to a static host.
+---
 
-## Demo mode
+## 📌 About The Project
 
-On the sign-in screen choose the sandbox/demo entry. The app includes clearly marked sample records for demonstration. Sandbox actions are not production records and should not be treated as live orders or inventory.
+**FreshMate LK** is a Sri Lankan agricultural marketplace designed to connect farmers, wholesale suppliers, and vegetable shop owners through a digital platform.
 
-## Supabase setup
+The project aims to improve agricultural business operations, market connectivity, and data-driven decision-making.
 
-The supplied source already contains a Supabase project URL and publishable/anon key as defaults. You can override them by creating `.env` from `.env.example`. In the app, open the database setup modal and copy the included SQL schema into the Supabase SQL editor, then execute it before using live accounts.
+## 🚀 Key Features
 
-**Important security review before production:** the supplied SQL migration enables RLS but its policies grant broad access to every authenticated user on many tables. That is not tenant isolation. Replace those policies with role- and row-scoped policies (for example, `auth.uid() = profiles.id`, and ownership checks through `shop_id`, `supplier_id`, or the related profile) before storing real customer, supplier, order, or delivery data. Do not put a Supabase service-role key in this frontend. Also configure email confirmation, password recovery URLs, storage bucket policies, backups, and production monitoring in Supabase.
+- 👨‍🌾 Farmer Management
+- 🛒 Agricultural B2B Marketplace
+- 🤖 AI Smart Farming Assistant
+- 🌱 AI Crop Recommendation System
+- 📊 Business Analytics & Insights
+- 💬 Farmer Market Comments & Feedback
+- 🥬 Wholesale Supplier Connectivity
+- 📈 Agricultural Market Analysis
 
-## Environment variables
+## 🎯 Project Objectives
 
-See `.env.example`. Only a Supabase publishable/anon key belongs in browser code; never expose service-role or other secret keys.
+- Connect farmers directly with agricultural businesses.
+- Support smarter crop cultivation decisions.
+- Improve agricultural market communication.
+- Encourage data-driven agricultural decisions.
+- Build a more connected agricultural ecosystem in Sri Lanka.
+
+## 🛠️ Technology Stack
+
+- TypeScript
+- Vite
+- Tailwind CSS
+- Supabase
+- JavaScript
+
+## 👨‍💻 Developer
+
+**Chethmika Samarasinghe**
+
+Business Data Analyst | Information Systems Engineering Student
+
+📍 Colombo, Sri Lanka
+
+🔗 [LinkedIn Profile](https://linkedin.com/in/chethmika-samarasinghe-30a364386)
+
+## 🌟 Project Vision
+
+Making Sri Lankan agriculture smarter through technology, innovation, and data-driven solutions.
+
+---
+Visit - https://freshmate-lk.edgeone.dev/
+⭐ Thank you for visiting FreshMate LK!
