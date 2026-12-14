@@ -1628,7 +1628,7 @@ const SupabaseConfigModal = ({ isOpen, onClose, config, onSaveConfig, connection
 // ============================================================================
 // SECTION 7: AUTHENTICATION & REGISTRATION SCREEN (SHOP / SUPPLIER / FLEET)
 // ============================================================================
-const AuthScreen = ({ supabase, onEnterSandbox, onOpenDbSetup, connectionStatus }) => {
+const AuthScreen = ({ supabase, onEnterSandbox }) => {
   const { addToast } = useToast();
   const [mode, setMode] = useState('login'); // 'login' | 'register' | 'forgot'
   const [showPassword, setShowPassword] = useState(false);
@@ -1769,13 +1769,6 @@ const AuthScreen = ({ supabase, onEnterSandbox, onOpenDbSetup, connectionStatus 
           <span className="hidden sm:inline-block h-6 w-px bg-[#34353B] mx-1" />
           <p className="hidden sm:block text-[11px] text-[#71717A]">Smarter Purchasing. Better Business.</p>
         </div>
-        <button
-          onClick={onOpenDbSetup}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#18191C] border border-[#34353B] text-xs text-[#A1A1AA] hover:text-white"
-        >
-          <span className={`w-2 h-2 rounded-full ${connectionStatus === 'connected' ? 'bg-[#10B981]' : 'bg-[#F59E0B]'}`} />
-          <span>Supabase: {connectionStatus === 'connected' ? 'Connected' : 'Ready'}</span>
-        </button>
       </div>
 
       <div className="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-8">
@@ -7653,7 +7646,8 @@ const SettingsView = ({
   setProfile,
   onOpenDbModal,
   onSeedDemoData,
-  seeding
+  seeding,
+  isAdmin
 }) => {
   const { addToast } = useToast();
   const [fullName, setFullName] = useState(profile?.full_name || '');
@@ -7709,7 +7703,7 @@ const SettingsView = ({
     <div className="space-y-6 max-w-3xl">
       <div>
         <h2 className="text-lg font-semibold text-white">Business Profile &amp; System Settings</h2>
-        <p className="text-xs text-[#A1A1AA]">Manage your Sri Lankan vegetable shop profile, Supabase connection &amp; demo seed data</p>
+        <p className="text-xs text-[#A1A1AA]">{isAdmin ? 'Manage your Sri Lankan vegetable shop profile, Supabase connection & demo seed data' : 'Manage your Sri Lankan vegetable shop profile'}</p>
       </div>
 
       <Card className="p-6">
@@ -7776,21 +7770,26 @@ const SettingsView = ({
         </form>
       </Card>
 
+      {isAdmin && (
       <Card className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
         <div>
-          <h3 className="text-sm font-semibold text-white">Database &amp; Demonstration Dataset Controls</h3>
+          <h3 className="text-sm font-semibold text-white">{isAdmin ? 'Database & Demonstration Dataset Controls' : 'Demonstration Dataset Controls'}</h3>
           <p className="text-[#A1A1AA] mt-0.5">
-            Inspect the Supabase PostgreSQL schema or populate tagged [DEMO] Sri Lankan produce data into your workspace.
+            {isAdmin
+              ? 'Inspect the Supabase PostgreSQL schema or populate tagged [DEMO] Sri Lankan produce data into your workspace.'
+              : 'Populate tagged [DEMO] Sri Lankan produce data into your workspace.'}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={onOpenDbModal}
-            className="px-3.5 py-2 rounded-lg bg-[#27282D] border border-[#34353B] text-white hover:bg-[#303136]"
-          >
-            View SQL Schema
-          </button>
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={onOpenDbModal}
+              className="px-3.5 py-2 rounded-lg bg-[#27282D] border border-[#34353B] text-white hover:bg-[#303136]"
+            >
+              View SQL Schema
+            </button>
+          )}
           {supabase && (
             <button
               type="button"
@@ -7803,6 +7802,7 @@ const SettingsView = ({
           )}
         </div>
       </Card>
+      )}
     </div>
   );
 };
@@ -8225,6 +8225,7 @@ const FreshMateWorkspace = () => {
   };
 
   const unreadCount = useMemo(() => notifications.filter((n) => !n.is_read).length, [notifications]);
+  const isRealAdmin = !sandboxMode && profile?.role === 'admin';
 
   const navItems = useMemo(() => {
     const role = profile?.role || 'shop_owner';
@@ -8288,15 +8289,6 @@ const FreshMateWorkspace = () => {
         <AuthScreen
           supabase={supabase}
           onEnterSandbox={initInteractiveSandbox}
-          onOpenDbSetup={() => setIsDbModalOpen(true)}
-          connectionStatus={connectionStatus}
-        />
-        <SupabaseConfigModal
-          isOpen={isDbModalOpen}
-          onClose={() => setIsDbModalOpen(false)}
-          config={sbConfig}
-          onSaveConfig={setSbConfig}
-          connectionStatus={connectionStatus}
         />
       </>
     );
@@ -8405,8 +8397,7 @@ const FreshMateWorkspace = () => {
                 {[
                   { id: 'shop_owner', label: 'Shop Owner' },
                   { id: 'supplier', label: 'Supplier' },
-                  { id: 'delivery_partner', label: 'Delivery Partner' },
-                  { id: 'admin', label: 'Admin' }
+                  { id: 'delivery_partner', label: 'Delivery Partner' }
                 ].map((r) => (
                   <button
                     key={r.id}
@@ -8421,13 +8412,15 @@ const FreshMateWorkspace = () => {
               </div>
             )}
 
-            <button
-              onClick={() => setIsDbModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#202125] border border-[#34353B] text-[11px] text-[#A1A1AA] hover:text-white"
-            >
-              <span className={`w-2 h-2 rounded-full ${sandboxMode ? 'bg-[#F59E0B]' : 'bg-[#10B981]'}`} />
-              <span className="hidden sm:inline">{sandboxMode ? 'Sandbox Mode' : 'Supabase Live'}</span>
-            </button>
+            {isRealAdmin && (
+              <button
+                onClick={() => setIsDbModalOpen(true)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#202125] border border-[#34353B] text-[11px] text-[#A1A1AA] hover:text-white"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+                <span className="hidden sm:inline">Supabase Live</span>
+              </button>
+            )}
           </div>
         </header>
 
@@ -8636,6 +8629,7 @@ const FreshMateWorkspace = () => {
               profile={profile}
               setProfile={setProfile}
               onOpenDbModal={() => setIsDbModalOpen(true)}
+              isAdmin={isRealAdmin}
               onSeedDemoData={handleSeedDemoData}
               seeding={seeding}
             />
@@ -8643,13 +8637,15 @@ const FreshMateWorkspace = () => {
         </main>
       </div>
 
-      <SupabaseConfigModal
-        isOpen={isDbModalOpen}
-        onClose={() => setIsDbModalOpen(false)}
-        config={sbConfig}
-        onSaveConfig={setSbConfig}
-        connectionStatus={connectionStatus}
-      />
+      {isRealAdmin && (
+        <SupabaseConfigModal
+          isOpen={isDbModalOpen}
+          onClose={() => setIsDbModalOpen(false)}
+          config={sbConfig}
+          onSaveConfig={setSbConfig}
+          connectionStatus={connectionStatus}
+        />
+      )}
     </div>
   );
 };
